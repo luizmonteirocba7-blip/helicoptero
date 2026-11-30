@@ -353,6 +353,17 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   border-color: rgba(147, 197, 253, 0.90) !important;
 }
 </style>
+<style id="rpas-proof-link-card-style">
+#evidencias .evidence-card-missing:has([data-pdf-src="https://drive.google.com/file/d/1w6gMwZipc5wfO3ZbSnKTdW0QCYYG7vop/view?usp=drive_link"]) {
+  background: rgba(30, 64, 175, 0.32) !important;
+  border-color: rgba(96, 165, 250, 0.72) !important;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.16), 0 8px 24px rgba(30, 64, 175, 0.18) !important;
+}
+#evidencias .evidence-card-missing:has([data-pdf-src="https://drive.google.com/file/d/1w6gMwZipc5wfO3ZbSnKTdW0QCYYG7vop/view?usp=drive_link"]):hover {
+  background: rgba(30, 64, 175, 0.40) !important;
+  border-color: rgba(147, 197, 253, 0.90) !important;
+}
+</style>
 <style id="summary-contract-layout-fix">
 #visao-geral > .grid {
   align-items: stretch !important;
@@ -1033,7 +1044,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 4. Aeronave Remotamente Pilotada -->
-          <div class="evidence-card-missing  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-plane-up"></i>
