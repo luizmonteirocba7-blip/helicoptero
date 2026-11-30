@@ -364,6 +364,17 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   border-color: rgba(147, 197, 253, 0.90) !important;
 }
 </style>
+<style id="brigadistas-card-color-fix">
+#evidencias .grid.grid-cols-1 > div:has(> div > div .fa-users-gear) {
+  background: rgba(30, 64, 175, 0.32) !important;
+  border-color: rgba(96, 165, 250, 0.72) !important;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.16), 0 8px 24px rgba(30, 64, 175, 0.18) !important;
+}
+#evidencias .grid.grid-cols-1 > div:has(> div > div .fa-users-gear):hover {
+  background: rgba(30, 64, 175, 0.40) !important;
+  border-color: rgba(147, 197, 253, 0.90) !important;
+}
+</style>
 <style id="summary-contract-layout-fix">
 #visao-geral > .grid {
   align-items: stretch !important;
