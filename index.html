@@ -475,8 +475,12 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
 
 /* Cronograma: evita cortes e melhora a leitura dos três painéis. */
 #aquisicoes > .grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
+}
+@media (min-width: 1024px) {
+  #aquisicoes > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 #aquisicoes > .grid > .panel {
   min-width: 0;
