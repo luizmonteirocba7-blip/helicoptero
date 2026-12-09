@@ -3,6 +3,8 @@ name: Corrigir cards Operações e Missões de Fiscalização
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'index.html'
   workflow_dispatch:
 
 permissions:
