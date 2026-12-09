@@ -34,7 +34,22 @@ jobs:
               raise SystemExit('Card Eventos Integrados não encontrado')
 
           chunk = text[start:end]
-          chunk = re.sub(r'data-pdf-src="[^"]*"', 'data-pdf-src="https://drive.google.com/file/d/1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_/view?usp=drive_link"', chunk, count=1)
+          pdf_button_match = re.search(r'<button\\b[^>]*class="[^"]*\\bev-foot\\b[^"]*"[^>]*>', chunk)
+          if not pdf_button_match:
+              raise SystemExit('Botão PDF de Eventos Integrados não encontrado')
+          pdf_button = pdf_button_match.group(0)
+          pdf_attributes = {
+              'data-pdf-src': 'https://drive.google.com/file/d/1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_/view?usp=drive_link',
+              'data-pdf-extra-src': 'https://drive.google.com/file/d/1b7WfdcM2jNv6gn8TDMbZzEKRo4h1pXRT/view?usp=drive_link',
+              'data-pdf-title': 'Eventos Integrados',
+          }
+          for attr, value in pdf_attributes.items():
+              pattern = rf'\\b{attr}="[^"]*"'
+              if re.search(pattern, pdf_button):
+                  pdf_button = re.sub(pattern, f'{attr}="{value}"', pdf_button, count=1)
+              else:
+                  pdf_button = pdf_button[:-1] + f' {attr}="{value}">'
+          chunk = chunk[:pdf_button_match.start()] + pdf_button + chunk[pdf_button_match.end():]
           chunk = re.sub(r'data-modal-src="[^"]*"', 'data-modal-src="https://drive.google.com/file/d/1u8S--WiD1MwYBE7on7_jhDKZrEmW_LpA/view?usp=drive_link"', chunk, count=1)
           chunk = re.sub(r'\s*evidence-card-missing\b', '', chunk)
           chunk = re.sub(r'\s*evidence-card-complete\b', '', chunk)
@@ -43,7 +58,7 @@ jobs:
           if open_pos == -1 or open_end == -1:
               raise SystemExit('Tag do card não encontrada')
           open_tag = chunk[open_pos:open_end + 1]
-          clean_tag = re.sub(r'\\sstyle="[^"]*"', '', open_tag, count=1)
+          clean_tag = re.sub(r'\sstyle="[^"]*"', '', open_tag, count=1)
           clean_tag = clean_tag.replace('class="', 'class="evidence-card-complete ', 1)
           chunk = chunk[:open_pos] + chunk[open_pos:].replace(open_tag, clean_tag, 1)
           text = text[:start] + chunk + text[end:]
@@ -60,6 +75,8 @@ jobs:
           e = html.find('<!-- 19. Área Monitorada -->', s)
           card = html[s:e]
           assert 'https://drive.google.com/file/d/1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_/view?usp=drive_link' in card
+          assert 'https://drive.google.com/file/d/1b7WfdcM2jNv6gn8TDMbZzEKRo4h1pXRT/view?usp=drive_link' in card
+          assert 'data-pdf-title="Eventos Integrados"' in card
           assert 'https://drive.google.com/file/d/1u8S--WiD1MwYBE7on7_jhDKZrEmW_LpA/view?usp=drive_link' in card
           assert 'class="evidence-card-complete ' in card
           assert 'evidence-card-missing' not in card.split('>')[0]
