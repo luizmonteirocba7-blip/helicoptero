@@ -50,7 +50,7 @@ jobs:
           start, end = card_chunk('<!-- 7. Semana de Prevenção -->')
           chunk = section[start:end]
           chunk = re.sub(r'data-pdf-src="[^"]*"', 'data-pdf-src="https://drive.google.com/file/d/1GSiSlVIVDqyONO7nR9Y-PExRqwpzvOT5/view?usp=drive_link"', chunk, count=1)
-          chunk = re.sub(r'data-modal-src="[^"]*"', 'data-modal-src="https://drive.google.com/file/d/1-7zqThIWPzd9V4ynh-Ty9xCW02cGTrrW/view?usp=drive_link"', chunk, count=1)
+          chunk = re.sub(r'data-modal-src="[^"]*"', 'data-modal-src="./semana-prevencao-fotos.html"', chunk, count=1)
           thumb_pos = chunk.find('data-modal-src="')
           tag_end = chunk.find('>', thumb_pos)
           if thumb_pos != -1 and tag_end != -1 and 'data-drive-link="1"' not in chunk[thumb_pos:tag_end]:
