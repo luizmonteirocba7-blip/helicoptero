@@ -26,7 +26,7 @@ jobs:
           p = Path('index.html')
           text = p.read_text(encoding='utf-8')
 
-          pdf = 'https://drive.google.com/file/d/1Nfk2QLVKfYePxZZkA0VpQadxCK36a4Le/view?usp=drive_link'
+          pdf = 'https://drive.google.com/file/d/1dsiaTDikh5zkLoLSl2Ety8V3NHfAoJGP/view?usp=drive_link'
           foto = 'https://drive.google.com/file/d/14Yl6WjF5w7QgvBXGLIjnfVB951D71Fwa/view?usp=drive_link'
 
           marker = '<!-- 9. Operações de Fiscalização -->'
