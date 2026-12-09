@@ -709,6 +709,64 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   }
 }
 </style>
+<style id="evidence-color-refinements">
+/* Paleta da Central: superfície uniforme e estados fáceis de distinguir. */
+#evidencias .evidence-card-complete,
+#evidencias .evidence-card-missing {
+  position: relative;
+  background: linear-gradient(145deg, rgba(30,41,59,.96), rgba(15,23,42,.97)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 24px rgba(2,6,23,.24) !important;
+}
+#evidencias .evidence-card-complete {
+  border-color: rgba(52,211,153,.48) !important;
+}
+#evidencias .evidence-card-missing {
+  border-color: rgba(251,191,36,.5) !important;
+}
+#evidencias .evidence-card-complete::before,
+#evidencias .evidence-card-missing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  bottom: 1rem;
+  width: 3px;
+  border-radius: 0 999px 999px 0;
+  pointer-events: none;
+}
+#evidencias .evidence-card-complete::before {
+  background: #34d399;
+}
+#evidencias .evidence-card-missing::before {
+  background: #fbbf24;
+}
+#evidencias .evidence-card-complete > div:first-child > div:first-child {
+  background: rgba(16,185,129,.14) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52,211,153,.24);
+}
+#evidencias .evidence-card-missing > div:first-child > div:first-child {
+  background: rgba(245,158,11,.14) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251,191,36,.24);
+}
+#evidencias .ev-foot,
+#evidencias .ev-thumb {
+  background: rgba(71,85,105,.58) !important;
+  border-color: rgba(148,163,184,.2) !important;
+}
+#evidencias .ev-foot:hover,
+#evidencias .ev-thumb:hover {
+  background: rgba(59,130,246,.28) !important;
+  border-color: rgba(147,197,253,.5) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidencias .evidence-card-complete::before,
+  #evidencias .evidence-card-missing::before {
+    transition: none;
+  }
+}
+</style>
 </head>
  
 <body class="font-sans">
