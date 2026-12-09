@@ -62,6 +62,7 @@ jobs:
           expected = '1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_'
           assert expected in block, 'Novo PDF não encontrado no card correto.'
           assert 'data-pdf-src="https://drive.google.com/file/d/1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_/view?usp=drive_link"' in block
+          assert 'data-pdf-extra-src="https://drive.google.com/file/d/1b7WfdcM2jNv6gn8TDMbZzEKRo4h1pXRT/view?usp=drive_link"' in block
           print('Validação OK: apenas o PDF de Eventos Integrados foi atualizado.')
 
       - name: Commit e sincronizar
