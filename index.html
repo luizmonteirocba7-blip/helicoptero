@@ -473,6 +473,107 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   }
 }
 
+/* Cronograma: evita cortes e melhora a leitura dos três painéis. */
+#aquisicoes > .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+#aquisicoes > .grid > .panel {
+  min-width: 0;
+  border-color: #dbe4ef;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px -18px rgba(15,23,42,.34);
+  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+}
+#aquisicoes > .grid > .panel:hover {
+  border-color: #c5d2e2;
+  box-shadow: 0 14px 28px -20px rgba(15,23,42,.42);
+  transform: translateY(-1px);
+}
+#aquisicoes .panel-head {
+  padding: .9rem 1rem .75rem;
+  border-bottom: 1px solid #edf1f6;
+}
+#aquisicoes .panel-title {
+  min-width: 0;
+  gap: .65rem;
+  font-size: 12px;
+  letter-spacing: .07em;
+}
+#aquisicoes .panel-title i {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f1f5f9;
+  font-size: 14px;
+}
+#aquisicoes .icon-btn {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  background: #f8fafc;
+}
+#aquisicoes .overflow-y-auto {
+  overflow-x: hidden !important;
+  scrollbar-gutter: stable;
+}
+#aquisicoes .data-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+#aquisicoes .data-table th:last-child,
+#aquisicoes .data-table td:last-child {
+  width: 122px;
+}
+#aquisicoes .data-table thead th {
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  background: #f8fafc;
+}
+#aquisicoes .data-table tbody td {
+  padding-top: .72rem;
+  padding-bottom: .72rem;
+  vertical-align: middle;
+}
+#aquisicoes .data-table tbody tr:hover {
+  background: #f8fafc;
+}
+#aquisicoes .cell-task {
+  align-items: flex-start;
+  gap: .65rem;
+}
+#aquisicoes .cell-task span.txt {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+#aquisicoes .table-status-cell {
+  text-align: right;
+}
+#aquisicoes .status-select {
+  width: 100%;
+  max-width: 122px;
+  padding: .38rem 1.35rem .38rem .55rem;
+  font-size: 10px;
+  letter-spacing: .03em;
+}
+@media (max-width: 420px) {
+  #aquisicoes .data-table th:last-child,
+  #aquisicoes .data-table td:last-child {
+    width: 108px;
+  }
+  #aquisicoes .status-select {
+    max-width: 108px;
+    font-size: 9px;
+  }
+}
+
 @media (max-width: 420px) {
   .kpi-grid {
     grid-template-columns: minmax(0, 1fr);
