@@ -3,6 +3,8 @@ name: Repair loading screen
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/repair-loading-screen.yml'
   workflow_dispatch:
 
 permissions:
