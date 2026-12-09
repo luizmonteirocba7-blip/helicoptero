@@ -1342,7 +1342,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1_P82XUJms3bOinMcMwpY22128ZBsIkzJ/view?usp=drive_link">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1_P82XUJms3bOinMcMwpY22128ZBsIkzJ/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1Nbji5Vg3n0ypxPc6PYe7ZNtMZEuSQh94/view?usp=drive_link">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1zXg0ACKOzyKsoe5hyi_FLaVLF_9I9aVg/view?usp=drive_link" data-drive-link="1">
@@ -1980,6 +1980,74 @@ function filterMetric(cardElement) {
     barChartInstance.update();
 }
 
+function openPdfChoices(pdfUrls, cardTitle, trigger) {
+    const previous = document.getElementById('pdf-choice-overlay');
+    if (previous) previous.remove();
+    const overlay = document.createElement('div');
+    overlay.id = 'pdf-choice-overlay';
+    overlay.className = 'fixed inset-0 z-[1000000] grid place-items-center bg-slate-950/80 backdrop-blur-sm p-4';
+    const dialog = document.createElement('div');
+    dialog.className = 'w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 text-white shadow-2xl';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'pdf-choice-title');
+    const heading = document.createElement('h3');
+    heading.id = 'pdf-choice-title';
+    heading.className = 'mb-1 text-base font-extrabold';
+    heading.textContent = 'PDFs — ' + cardTitle;
+    const description = document.createElement('p');
+    description.className = 'mb-4 text-sm text-slate-300';
+    description.textContent = 'Escolha um arquivo para visualizar ou baixar.';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'absolute right-4 top-4 rounded-lg px-2 py-1 text-xl text-slate-300 hover:bg-slate-800 hover:text-white';
+    close.setAttribute('aria-label', 'Fechar');
+    close.textContent = '×';
+    dialog.classList.add('relative');
+    dialog.append(heading, description, close);
+    const dismiss = () => {
+        overlay.remove();
+        document.removeEventListener('keydown', onKeydown);
+        if (trigger && trigger.isConnected) trigger.focus();
+    };
+    const onKeydown = event => { if (event.key === 'Escape') dismiss(); };
+    close.addEventListener('click', dismiss);
+    overlay.addEventListener('click', event => { if (event.target === overlay) dismiss(); });
+    pdfUrls.filter(Boolean).forEach((url, index) => {
+        const fileId = (new URL(url, window.location.href).pathname.match(/\/d\/([^/]+)/) || [])[1] || '';
+        const downloadUrl = fileId ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(fileId) : url;
+        const item = document.createElement('section');
+        item.className = 'mb-3 rounded-xl border border-slate-700 bg-slate-800/80 p-4';
+        const label = document.createElement('h4');
+        label.className = 'mb-3 text-sm font-bold text-white';
+        label.textContent = 'PDF ' + (index + 1);
+        const actions = document.createElement('div');
+        actions.className = 'grid grid-cols-2 gap-2';
+        const view = document.createElement('a');
+        view.href = url;
+        view.target = '_blank';
+        view.rel = 'noopener noreferrer';
+        view.className = 'flex items-center justify-center gap-2 rounded-lg bg-blue-600/30 px-3 py-2 text-sm font-bold text-blue-100 hover:bg-blue-600/50';
+        const viewIcon = document.createElement('i');
+        viewIcon.className = 'fa-solid fa-eye';
+        view.append(viewIcon, document.createTextNode('Visualizar'));
+        const download = document.createElement('a');
+        download.href = downloadUrl;
+        download.target = '_blank';
+        download.rel = 'noopener noreferrer';
+        download.className = 'flex items-center justify-center gap-2 rounded-lg bg-slate-700 px-3 py-2 text-sm font-bold text-slate-100 hover:bg-slate-600';
+        const downloadIcon = document.createElement('i');
+        downloadIcon.className = 'fa-solid fa-download';
+        download.append(downloadIcon, document.createTextNode('Baixar'));
+        actions.append(view, download);
+        item.append(label, actions);
+        dialog.appendChild(item);
+    });
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+    document.addEventListener('keydown', onKeydown);
+    close.focus();
+}
 /* =========================================================
    EVENTOS DOM
    ========================================================= */
@@ -1994,6 +2062,10 @@ document.addEventListener('click', event => {
         } else {
             openModal(src, t.dataset.pdfSrc || '');
         }
+    }
+    if (t.matches('.ev-foot') && t.dataset.pdfExtraSrc) {
+        openPdfChoices([t.dataset.pdfSrc || '', t.dataset.pdfExtraSrc], 'OP Órgãos Federais', t);
+        return;
     }
     if (t.matches('.ev-foot') && t.tagName !== 'A') {
         const pdfSrc = t.dataset.pdfSrc || '';
