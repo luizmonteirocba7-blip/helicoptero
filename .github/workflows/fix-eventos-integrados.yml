@@ -34,7 +34,7 @@ jobs:
               raise SystemExit('Card Eventos Integrados não encontrado')
 
           chunk = text[start:end]
-          pdf_button_match = re.search(r'<button\\b[^>]*class="[^"]*\\bev-foot\\b[^"]*"[^>]*>', chunk)
+          pdf_button_match = re.search(r'<button\b[^>]*class="[^"]*\bev-foot\b[^"]*"[^>]*>', chunk)
           if not pdf_button_match:
               raise SystemExit('Botão PDF de Eventos Integrados não encontrado')
           pdf_button = pdf_button_match.group(0)
@@ -44,7 +44,7 @@ jobs:
               'data-pdf-title': 'Eventos Integrados',
           }
           for attr, value in pdf_attributes.items():
-              pattern = rf'\\b{attr}="[^"]*"'
+              pattern = rf'\b{attr}="[^"]*"'
               if re.search(pattern, pdf_button):
                   pdf_button = re.sub(pattern, f'{attr}="{value}"', pdf_button, count=1)
               else:
