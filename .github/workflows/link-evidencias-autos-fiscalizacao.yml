@@ -80,7 +80,7 @@ jobs:
           checks = [
             '1ceVWI4NaH36cjWq7hxKlc1cNeM7e-JFt',
             '1YfTwGUAlGAT4kfdsP7EbYJ-4KdHktHU5',
-            '1Nfk2QLVKfYePxZZkA0VpQadxCK36a4Le',
+            '1dsiaTDikh5zkLoLSl2Ety8V3NHfAoJGP',
             '14Yl6WjF5w7QgvBXGLIjnfVB951D71Fwa',
           ]
           for value in checks:
