@@ -3,6 +3,9 @@ name: Fix Eventos Integrados
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'index.html'
+      - '.github/workflows/fix-eventos-integrados.yml'
   workflow_dispatch:
 
 permissions:
