@@ -1233,9 +1233,9 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
               <a href="https://drive.google.com/file/d/14Eqs7Zw9XRTGqVjZXiESYibp8rhvlR4J/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors text-center flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </a>
-              <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-photo-urls="https://drive.google.com/file/d/1Zkfk2hUxqps9kKUbiQ4LJS76ptJhkRXl/view?usp=drive_link|https://drive.google.com/file/d/13DWC8gDT4rTSLOfAMykuLqnxu3BOvOKU/view?usp=sharing">
+              <a href="brigada-municipal-mista-fotos.html" target="_blank" rel="noopener noreferrer" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors">
                 <i class="fa-solid fa-camera"></i> Fotos
-              </button>
+              </a>
             </div>
           </div>
 
@@ -1955,78 +1955,11 @@ function filterMetric(cardElement) {
 /* =========================================================
    EVENTOS DOM
    ========================================================= */
-function openPhotoGallery(photoUrls) {
-    const overlay = document.createElement('div');
-    overlay.id = 'brigada-mista-fotos-overlay';
-    overlay.setAttribute('role', 'presentation');
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.92);';
-
-    const panel = document.createElement('section');
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
-    panel.setAttribute('aria-label', 'Fotos da Brigada Municipal Mista');
-    panel.style.cssText = 'width:min(1100px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid #334155;border-radius:18px;background:#0f172a;box-shadow:0 24px 70px rgba(0,0,0,.5);';
-
-    const header = document.createElement('div');
-    header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font:800 16px Inter,sans-serif;';
-    const title = document.createElement('span');
-    title.textContent = 'Fotos da Brigada Municipal Mista';
-    const closeButton = document.createElement('button');
-    closeButton.type = 'button';
-    closeButton.textContent = 'Fechar ×';
-    closeButton.setAttribute('aria-label', 'Fechar fotos');
-    closeButton.style.cssText = 'padding:8px 12px;border:1px solid #475569;border-radius:8px;background:#1e293b;color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;';
-    header.append(title, closeButton);
-
-    const grid = document.createElement('div');
-    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;overflow:auto;';
-    photoUrls.forEach((url, index) => {
-        const item = document.createElement('div');
-        item.style.cssText = 'min-width:0;padding:8px;border:1px solid #334155;border-radius:12px;background:#1e293b;';
-        const id = url.match(/\/file\/d\/([^/]+)/)?.[1];
-        const frame = document.createElement('iframe');
-        frame.src = id ? 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview' : url;
-        frame.title = 'Foto ' + (index + 1) + ' da Brigada Municipal Mista';
-        frame.loading = 'lazy';
-        frame.referrerPolicy = 'no-referrer';
-        frame.style.cssText = 'display:block;width:100%;height:min(68vh,620px);border:0;border-radius:8px;background:#0f172a;';
-        const link = document.createElement('a');
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'Abrir foto no Google Drive';
-        link.style.cssText = 'display:inline-block;margin:9px 2px 2px;color:#bfdbfe;font:600 13px Inter,sans-serif;';
-        item.append(frame, link);
-        grid.appendChild(item);
-    });
-
-    panel.append(header, grid);
-    overlay.appendChild(panel);
-    const closeGallery = () => {
-        overlay.remove();
-        document.removeEventListener('keydown', onKeyDown);
-    };
-    const onKeyDown = event => {
-        if (event.key === 'Escape') closeGallery();
-    };
-    closeButton.addEventListener('click', closeGallery);
-    overlay.addEventListener('click', event => {
-        if (event.target === overlay) closeGallery();
-    });
-    document.addEventListener('keydown', onKeyDown);
-    document.body.appendChild(overlay);
-}
-
 document.addEventListener('click', event => {
     let t = event.target.closest('[data-action], .ev-thumb, .ev-foot');
     if (!t) return;
     
     if (t.matches('.ev-thumb')) {
-        const photoUrls = (t.dataset.photoUrls || '').split('|').filter(Boolean);
-        if (photoUrls.length) {
-            openPhotoGallery(photoUrls);
-            return;
-        }
         const src = t.dataset.modalSrc || '';
         if (t.dataset.driveLink === '1' && src) {
             window.open(src, '_blank', 'noopener,noreferrer');
