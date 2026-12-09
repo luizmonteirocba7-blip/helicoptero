@@ -1955,6 +1955,68 @@ function filterMetric(cardElement) {
 /* =========================================================
    EVENTOS DOM
    ========================================================= */
+function openPhotoGallery(photoUrls) {
+    const overlay = document.createElement('div');
+    overlay.id = 'brigada-mista-fotos-overlay';
+    overlay.setAttribute('role', 'presentation');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.92);';
+
+    const panel = document.createElement('section');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', 'Fotos da Brigada Municipal Mista');
+    panel.style.cssText = 'width:min(1100px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid #334155;border-radius:18px;background:#0f172a;box-shadow:0 24px 70px rgba(0,0,0,.5);';
+
+    const header = document.createElement('div');
+    header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font:800 16px Inter,sans-serif;';
+    const title = document.createElement('span');
+    title.textContent = 'Fotos da Brigada Municipal Mista';
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.textContent = 'Fechar ×';
+    closeButton.setAttribute('aria-label', 'Fechar fotos');
+    closeButton.style.cssText = 'padding:8px 12px;border:1px solid #475569;border-radius:8px;background:#1e293b;color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;';
+    header.append(title, closeButton);
+
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;overflow:auto;';
+    photoUrls.forEach((url, index) => {
+        const item = document.createElement('div');
+        item.style.cssText = 'min-width:0;padding:8px;border:1px solid #334155;border-radius:12px;background:#1e293b;';
+        const id = url.match(/\/file\/d\/([^/]+)/)?.[1];
+        const frame = document.createElement('iframe');
+        frame.src = id ? 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview' : url;
+        frame.title = 'Foto ' + (index + 1) + ' da Brigada Municipal Mista';
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'no-referrer';
+        frame.style.cssText = 'display:block;width:100%;height:min(68vh,620px);border:0;border-radius:8px;background:#0f172a;';
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Abrir foto no Google Drive';
+        link.style.cssText = 'display:inline-block;margin:9px 2px 2px;color:#bfdbfe;font:600 13px Inter,sans-serif;';
+        item.append(frame, link);
+        grid.appendChild(item);
+    });
+
+    panel.append(header, grid);
+    overlay.appendChild(panel);
+    const closeGallery = () => {
+        overlay.remove();
+        document.removeEventListener('keydown', onKeyDown);
+    };
+    const onKeyDown = event => {
+        if (event.key === 'Escape') closeGallery();
+    };
+    closeButton.addEventListener('click', closeGallery);
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) closeGallery();
+    });
+    document.addEventListener('keydown', onKeyDown);
+    document.body.appendChild(overlay);
+}
+
 document.addEventListener('click', event => {
     let t = event.target.closest('[data-action], .ev-thumb, .ev-foot');
     if (!t) return;
@@ -1962,7 +2024,7 @@ document.addEventListener('click', event => {
     if (t.matches('.ev-thumb')) {
         const photoUrls = (t.dataset.photoUrls || '').split('|').filter(Boolean);
         if (photoUrls.length) {
-            photoUrls.forEach(url => window.open(url, '_blank', 'noopener,noreferrer'));
+            openPhotoGallery(photoUrls);
             return;
         }
         const src = t.dataset.modalSrc || '';
