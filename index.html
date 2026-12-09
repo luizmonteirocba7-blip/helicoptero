@@ -504,6 +504,34 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   }
 }
 </style>
+<style id="subtle-icon-motion">
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes icon-lift {
+    0% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-3px) scale(1.12) rotate(-7deg); }
+    75% { transform: translateY(0) scale(1.06) rotate(4deg); }
+    100% { transform: translateY(0) scale(1) rotate(0); }
+  }
+
+  .kpi-card:hover .kpi-icon i,
+  .kpi-card:focus-visible .kpi-icon i,
+  .info-card:hover .info-icon i,
+  #evidencias .grid > div:hover > div:first-child i,
+  #evidencias .ev-foot:hover i,
+  #evidencias .ev-foot:focus-visible i,
+  #evidencias .ev-thumb:hover i,
+  #evidencias .ev-thumb:focus-visible i,
+  .site-nav-toggle:hover i,
+  .site-nav-toggle:focus-visible i,
+  .refresh-btn:hover i,
+  .refresh-btn:focus-visible i {
+    display: inline-block;
+    transform-origin: center;
+    animation: icon-lift 480ms cubic-bezier(.2,.8,.2,1) both;
+  }
+}
+</style>
+
 </head>
  
 <body class="font-sans">
