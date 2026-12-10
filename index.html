@@ -1264,17 +1264,11 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1J00iUEOaGopfzx312FcTXzK8kWHtcrcv/view?usp=drive_link">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1J00iUEOaGopfzx312FcTXzK8kWHtcrcv/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1XQUA7XuKsqin7s8ohN6_qhnVMDcA8vht/view?usp=drive_link" data-pdf-title="Contratação de BM Efetivo">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
-              <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1MKowxSiwoHRKdGJnX7wabjhLYfa0W4PF/view?usp=drive_link" data-drive-link="1">
+              <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1MKowxSiwoHRKdGJnX7wabjhLYfa0W4PF/view?usp=drive_link" data-drive-link="1" data-photo-extra-src="https://drive.google.com/file/d/1l9ucBre-Ycx3dj_R2FX_epqJiGFbqFNa/view?usp=drive_link" data-photo-title="Contratação de BM Efetivo">
                 <i class="fa-solid fa-camera"></i> Fotos
-              </button>
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1XQUA7XuKsqin7s8ohN6_qhnVMDcA8vht/view?usp=drive_link">
-                <i class="fa-solid fa-file-pdf"></i> PDF 2
-              </button>
-              <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1l9ucBre-Ycx3dj_R2FX_epqJiGFbqFNa/view?usp=drive_link" data-drive-link="1">
-                <i class="fa-solid fa-camera"></i> Foto 2
               </button>
             </div>
           </div>
@@ -2240,7 +2234,7 @@ function filterMetric(cardElement) {
     barChartInstance.update();
 }
 
-function openPdfChoices(pdfUrls, cardTitle, trigger) {
+function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
     const overlay = document.createElement('div');
@@ -2254,7 +2248,7 @@ function openPdfChoices(pdfUrls, cardTitle, trigger) {
     const heading = document.createElement('h3');
     heading.id = 'pdf-choice-title';
     heading.className = 'mb-1 text-base font-extrabold';
-    heading.textContent = 'PDFs — ' + cardTitle;
+    heading.textContent = (fileType === 'Foto' ? 'Fotos' : 'PDFs') + ' — ' + cardTitle;
     const description = document.createElement('p');
     description.className = 'mb-4 text-sm text-slate-300';
     description.textContent = 'Escolha um arquivo para visualizar ou baixar.';
@@ -2280,7 +2274,7 @@ function openPdfChoices(pdfUrls, cardTitle, trigger) {
         item.className = 'mb-3 rounded-xl border border-slate-700 bg-slate-800/80 p-4';
         const label = document.createElement('h4');
         label.className = 'mb-3 text-sm font-bold text-white';
-        label.textContent = 'PDF ' + (index + 1);
+        label.textContent = fileType + ' ' + (index + 1);
         const actions = document.createElement('div');
         actions.className = 'grid grid-cols-2 gap-2';
         const view = document.createElement('a');
@@ -2315,6 +2309,10 @@ document.addEventListener('click', event => {
     let t = event.target.closest('[data-action], .ev-thumb, .ev-foot');
     if (!t) return;
     
+    if (t.matches('.ev-thumb') && t.dataset.photoExtraSrc) {
+        openPdfChoices([t.dataset.modalSrc || '', t.dataset.photoExtraSrc], t.dataset.photoTitle || 'Contratação de BM Efetivo', t, 'Foto');
+        return;
+    }
     if (t.matches('.ev-thumb')) {
         const src = t.dataset.modalSrc || '';
         if (t.dataset.driveLink === '1' && src) {
