@@ -800,6 +800,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-bm-efetivo.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="autos-infracao-evidence-navigation">
+#evidence-autos-infracao.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.5s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-autos-infracao.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1144,7 +1154,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 21. Autos de Infração -->
-        <button class="kpi-card" data-metric="Autos de Infração" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Autos de Infração" data-action="show-autos-infracao-evidence" aria-controls="evidence-autos-infracao" aria-label="Ver comprovações dos Autos de Infração">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-file-invoice"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">Autos de Infração</div>
           <div class="kpi-value qtd-value">…</div>
@@ -1684,18 +1694,18 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 20. Autos de Infração -->
-          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-autos-infracao" tabindex="-1" role="group" aria-labelledby="evidence-autos-infracao-title" class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-file-invoice"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Autos de Infração</h4>
+                <h4 id="evidence-autos-infracao-title" class="text-white text-[13px] font-bold leading-snug">Autos de Infração</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <a href="https://drive.google.com/file/d/1s4yVa3Y0qUFPaY_VV5k1MWYH6C_QaOGp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors text-center flex items-center justify-center gap-1.5">
+              <a href="https://drive.google.com/file/d/1Et8FZE9_zmQ6UJIGLPx0u5Wvx7J_Irwa/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors text-center flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </a>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1YfTwGUAlGAT4kfdsP7EbYJ-4KdHktHU5/view?usp=drive_link" data-drive-link="1" data-drive-link="1" data-drive-link="1" data-drive-link="1" data-drive-link="1">
@@ -2265,6 +2275,22 @@ function showEfetivoEvidence() {
     }, 6000);
 }
 
+let autosInfracaoEvidenceHighlightTimeout;
+function showAutosInfracaoEvidence() {
+    const evidence = document.getElementById('evidence-autos-infracao');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(autosInfracaoEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    autosInfracaoEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 12000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2342,6 +2368,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-efetivo-evidence') {
         showEfetivoEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-autos-infracao-evidence') {
+        showAutosInfracaoEvidence();
         return;
     }
     
