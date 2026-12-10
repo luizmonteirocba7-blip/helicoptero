@@ -786,6 +786,20 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidencias .grid.grid-cols-1 > div::before { transition: none; }
 }
 </style>
+<style id="bm-efetivo-evidence-navigation">
+#evidence-bm-efetivo.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.5s ease-in-out 4;
+}
+@keyframes bm-efetivo-evidence-pulse {
+  0%, 100% { outline-color: rgba(251,191,36,.3); outline-offset: 2px; }
+  50% { outline-color: #fbbf24; outline-offset: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-bm-efetivo.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -913,7 +927,8 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
  
         <!-- Contratação Efetivo (dinâmico pelo Google Sheets) -->
-        <div class="kpi-card kpi-static kpi-feature kpi-feature-green" data-metric="Contratação de BM Efetivo"
+        <button type="button" class="kpi-card kpi-feature kpi-feature-green" data-metric="Contratação de BM Efetivo"
+             data-action="show-efetivo-evidence" aria-controls="evidence-bm-efetivo" aria-label="Ver comprovações da contratação de BM Efetivo"
              style="background:linear-gradient(145deg,#064e3b 0%,#047857 60%,#059669 100%);color:#fff;border-color:transparent;">
           <div class="kpi-top">
             <div class="kpi-icon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -923,7 +938,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           <div class="kpi-value qtd-value">0</div>
           <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           <div class="kpi-meta">Militares efetivos contratados</div>
-        </div>
+        </button>
  
         <!-- Tempo Restante -->
         <div class="info-card">
@@ -1253,13 +1268,13 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- Contratação de BM Efetivo -->
-          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-bm-efetivo" tabindex="-1" role="group" aria-labelledby="evidence-bm-efetivo-title" class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-shield-halved"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Contratação de BM Efetivo</h4>
+                <h4 id="evidence-bm-efetivo-title" class="text-white text-[13px] font-bold leading-snug">Contratação de BM Efetivo</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
@@ -2234,6 +2249,22 @@ function filterMetric(cardElement) {
     barChartInstance.update();
 }
 
+let efetivoEvidenceHighlightTimeout;
+function showEfetivoEvidence() {
+    const evidence = document.getElementById('evidence-bm-efetivo');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(efetivoEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    efetivoEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 6000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2308,6 +2339,11 @@ function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
 document.addEventListener('click', event => {
     let t = event.target.closest('[data-action], .ev-thumb, .ev-foot');
     if (!t) return;
+
+    if (t.dataset.action === 'show-efetivo-evidence') {
+        showEfetivoEvidence();
+        return;
+    }
     
     if (t.matches('.ev-thumb') && t.dataset.photoExtraSrc) {
         openPdfChoices([t.dataset.modalSrc || '', t.dataset.photoExtraSrc], t.dataset.photoTitle || 'Contratação de BM Efetivo', t, 'Foto');
