@@ -820,6 +820,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-missoes-fiscalizacao.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="apoio-cbm-evidence-navigation">
+#evidence-apoio-cbm-mt.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-apoio-cbm-mt.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1071,6 +1081,15 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           <div class="kpi-value qtd-value">…</div>
           <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           <div class="kpi-meta">Meta: <span class="meta-value">32</span></div>
+        </button>
+
+        <!-- Ações de Apoio ao CBM MT -->
+        <button type="button" class="kpi-card" data-metric="Ações de Apoio ao CBM MT" data-action="show-apoio-cbm-evidence" aria-controls="evidence-apoio-cbm-mt" aria-label="Ver comprovações das Ações de Apoio ao CBM MT">
+          <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-clipboard-check"></i></div><span class="kpi-pct" data-tone="ok">122%</span></div>
+          <div class="kpi-label">Ações de Apoio ao CBM MT</div>
+          <div class="kpi-value qtd-value">128</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" data-tone="ok" style="width:100%;"></div></div>
+          <div class="kpi-meta">Meta: <span class="meta-value">105</span></div>
         </button>
 
         <!-- 11. Missões de Fiscalização -->
@@ -1476,19 +1495,19 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
             </div>
           </div>
 
-          <!-- 9. Operações de Fiscalização -->
-          <div class="evidence-card-complete                 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <!-- 9. Ações de Apoio ao CBM MT -->
+          <div id="evidence-apoio-cbm-mt" tabindex="-1" role="group" aria-labelledby="evidence-apoio-cbm-mt-title" class="evidence-card-complete                 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-clipboard-check"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Operações de Fiscalização</h4>
+                <h4 id="evidence-apoio-cbm-mt-title" class="text-white text-[13px] font-bold leading-snug">Ações de Apoio ao CBM MT</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-    <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1dsiaTDikh5zkLoLSl2Ety8V3NHfAoJGP/view?usp=drive_link">
+    <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1Jm7rMRiALdTDgZT4bsw3rXGo6z5hDI4K/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1Et8FZE9_zmQ6UJIGLPx0u5Wvx7J_Irwa/view?usp=drive_link" data-pdf-title="Ações de Apoio ao CBM MT">
       <i class="fa-solid fa-file-pdf"></i> PDF
     </button>
     <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/14Yl6WjF5w7QgvBXGLIjnfVB951D71Fwa/view?usp=drive_link" data-drive-link="1">
@@ -2050,6 +2069,7 @@ async function carregarPainelAPI(isRefresh = false) {
             { indicador: 'Semana de Prevenção', meta: 14, qtd: 2 },
             { indicador: 'Missões de Combate', meta: 6000, qtd: 1500 },
             { indicador: 'Operações de Fiscalização', meta: 32, qtd: 10 },
+            { indicador: 'Ações de Apoio ao CBM MT', meta: 105, qtd: 128 },
             { indicador: 'Missões de Fiscalização', meta: 110, qtd: 45 },
             { indicador: 'Capacitação de Brigadistas', meta: 500, qtd: 200 },
             { indicador: 'Brigada Municipal Mista', meta: 100, qtd: 30 },
@@ -2317,6 +2337,22 @@ function showMissoesFiscalizacaoEvidence() {
     }, 10000);
 }
 
+let apoioCbmEvidenceHighlightTimeout;
+function showApoioCbmEvidence() {
+    const evidence = document.getElementById('evidence-apoio-cbm-mt');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(apoioCbmEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    apoioCbmEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2404,6 +2440,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-missoes-fiscalizacao-evidence') {
         showMissoesFiscalizacaoEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-apoio-cbm-evidence') {
+        showApoioCbmEvidence();
         return;
     }
     
