@@ -830,6 +830,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-apoio-cbm-mt.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="formacao-brigadista-evidence-highlight">
+#evidence-formacao-brigadista.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-formacao-brigadista.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -2374,12 +2384,20 @@ function showApoioCbmEvidence() {
     }, 10000);
 }
 
+let formacaoBrigadistaEvidenceHighlightTimeout;
 function showFormacaoBrigadistaEvidence() {
     const evidence = document.getElementById('evidence-formacao-brigadista');
     if (!evidence) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     evidence.focus({ preventScroll: true });
     evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(formacaoBrigadistaEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    formacaoBrigadistaEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
 }
 
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
