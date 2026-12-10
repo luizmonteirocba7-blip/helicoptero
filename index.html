@@ -850,6 +850,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-servidoras-capacitadas.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="orgaos-federais-evidence-highlight">
+#evidence-orgaos-federais.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-orgaos-federais.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1158,7 +1168,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 17. Op órgãos federais -->
-        <button class="kpi-card" data-metric="Op órgãos federais" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Op órgãos federais" data-action="show-orgaos-federais-evidence" aria-controls="evidence-orgaos-federais" aria-label="Ver comprovação de OP Órgãos Federais">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-handshake-angle"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">OP Órgãos Federais</div>
           <div class="kpi-value qtd-value">…</div>
@@ -1659,18 +1669,18 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 16. OP Órgãos Federais -->
-          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-orgaos-federais" tabindex="-1" role="group" aria-labelledby="evidence-orgaos-federais-title" class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-handshake-angle"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">OP Órgãos Federais</h4>
+                <h4 id="evidence-orgaos-federais-title" class="text-white text-[13px] font-bold leading-snug">OP Órgãos Federais</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1_P82XUJms3bOinMcMwpY22128ZBsIkzJ/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1Nbji5Vg3n0ypxPc6PYe7ZNtMZEuSQh94/view?usp=drive_link">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1dsiaTDikh5zkLoLSl2Ety8V3NHfAoJGP/view?usp=drive_link">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1zXg0ACKOzyKsoe5hyi_FLaVLF_9I9aVg/view?usp=drive_link" data-drive-link="1">
@@ -2426,6 +2436,22 @@ function showServidorasEvidence() {
     }, 10000);
 }
 
+let orgaosFederaisEvidenceHighlightTimeout;
+function showOrgaosFederaisEvidence() {
+    const evidence = document.getElementById('evidence-orgaos-federais');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(orgaosFederaisEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    orgaosFederaisEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2531,6 +2557,11 @@ document.addEventListener('click', event => {
         return;
     }
     
+    if (t.dataset.action === 'show-orgaos-federais-evidence') {
+        showOrgaosFederaisEvidence();
+        return;
+    }
+
     if (t.matches('.ev-thumb') && t.dataset.photoExtraSrc) {
         openPdfChoices([t.dataset.modalSrc || '', t.dataset.photoExtraSrc], t.dataset.photoTitle || 'Contratação de BM Efetivo', t, 'Foto');
         return;
