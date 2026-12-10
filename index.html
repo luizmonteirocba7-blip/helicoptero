@@ -1093,9 +1093,9 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 12. Capacitação de Brigadistas -->
-        <button class="kpi-card" data-metric="Capacitação de Brigadistas" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Capacitação de Brigadistas" data-action="show-formacao-brigadista-evidence" aria-controls="evidence-formacao-brigadista" aria-label="Ver comprovação da Formação de brigadista">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-users-gear"></i></div><span class="kpi-pct">—</span></div>
-          <div class="kpi-label">Brigadistas Capacitadas</div>
+          <div class="kpi-label">Formação de brigadista</div>
           <div class="kpi-value qtd-value">…</div>
           <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           <div class="kpi-meta">Meta: <span class="meta-value">500</span></div>
@@ -1534,18 +1534,18 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
     </button>
   </div>
 </div><!-- 11. Formação de Brigadistas -->
-          <div class=" bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-formacao-brigadista" tabindex="-1" role="group" aria-labelledby="evidence-formacao-brigadista-title" class=" bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-users-gear"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Formação de Brigadistas</h4>
+                <h4 id="evidence-formacao-brigadista-title" class="text-white text-[13px] font-bold leading-snug">Formação de brigadista</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1Jm7rMRiALdTDgZT4bsw3rXGo6z5hDI4K/view?usp=drive_link">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1uITLqbhnyUfTvhaL-H0yzcvDZ0R9NGpl/view?usp=drive_link">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1xL-5IwBGNr4bHktosY6nRkIKGDqod0FQ/view?usp=drive_link" data-drive-link="1">
@@ -2374,6 +2374,14 @@ function showApoioCbmEvidence() {
     }, 10000);
 }
 
+function showFormacaoBrigadistaEvidence() {
+    const evidence = document.getElementById('evidence-formacao-brigadista');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2466,6 +2474,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-apoio-cbm-evidence') {
         showApoioCbmEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-formacao-brigadista-evidence') {
+        showFormacaoBrigadistaEvidence();
         return;
     }
     
