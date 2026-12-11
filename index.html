@@ -870,6 +870,17 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-eventos-integrados.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="orgao-ambiental-evidence-highlight">
+#evidence-orgao-ambiental.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+#evidence-orgao-ambiental button:disabled { cursor: not-allowed; opacity: .6; }
+@media (prefers-reduced-motion: reduce) {
+  #evidence-orgao-ambiental.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1232,7 +1243,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 23. Órgão Ambiental Fortalecido -->
-        <button class="kpi-card" data-metric="Órgão Ambiental Fortalecido" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Órgão Ambiental Fortalecido" data-action="show-orgao-ambiental-evidence" aria-controls="evidence-orgao-ambiental" aria-label="Ver comprovação de Órgão Ambiental Fortalecido">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-building-shield"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">Órgão Ambiental Fortalecido</div>
           <div class="kpi-value qtd-value">0</div>
@@ -1802,6 +1813,28 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
       <i class="fa-solid fa-camera"></i> Fotos
     </button>
   </div>
+          </div>
+
+          <!-- Órgão Ambiental Fortalecido -->
+          <div id="evidence-orgao-ambiental" tabindex="-1" role="group" aria-labelledby="evidence-orgao-ambiental-title" class="evidence-card-complete bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
+                <i class="fa-solid fa-building-shield"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h4 id="evidence-orgao-ambiental-title" class="text-white text-[13px] font-bold leading-snug">Órgão Ambiental Fortalecido</h4>
+                <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
+              </div>
+            </div>
+            <p class="text-slate-400 text-xs">Aguardando documentação</p>
+            <div class="grid grid-cols-2 gap-2 mt-auto">
+              <button type="button" disabled title="Aguardando documentação" class="ev-foot !w-full !border-0 !bg-slate-700/60 !rounded-lg !py-2 !px-1 !text-slate-200">
+                <i class="fa-solid fa-file-pdf"></i> PDF
+              </button>
+              <button type="button" disabled title="Aguardando documentação" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider">
+                <i class="fa-solid fa-camera"></i> Fotos
+              </button>
+            </div>
           </div>
 
         </div>
@@ -2478,6 +2511,22 @@ function showEventosIntegradosEvidence() {
     }, 10000);
 }
 
+let orgaoAmbientalEvidenceHighlightTimeout;
+function showOrgaoAmbientalEvidence() {
+    const evidence = document.getElementById('evidence-orgao-ambiental');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(orgaoAmbientalEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    orgaoAmbientalEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2590,6 +2639,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-eventos-integrados-evidence') {
         showEventosIntegradosEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-orgao-ambiental-evidence') {
+        showOrgaoAmbientalEvidence();
         return;
     }
 
