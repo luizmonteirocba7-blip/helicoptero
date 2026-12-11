@@ -1489,7 +1489,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1J00iUEOaGopfzx312FcTXzK8kWHtcrcv/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1XQUA7XuKsqin7s8ohN6_qhnVMDcA8vht/view?usp=drive_link" data-pdf-title="Contratação de BM Efetivo">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1J00iUEOaGopfzx312FcTXzK8kWHtcrcv/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1XQUA7XuKsqin7s8ohN6_qhnVMDcA8vht/view?usp=drive_link" data-pdf-title="Contratação de BM Efetivo" data-pdf-course-src="https://drive.google.com/file/d/107IyzSfMu4GsAqO1s0Q6yKuibO91xznc/view?usp=drive_link">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1MKowxSiwoHRKdGJnX7wabjhLYfa0W4PF/view?usp=drive_link" data-drive-link="1" data-photo-extra-src="https://drive.google.com/file/d/1l9ucBre-Ycx3dj_R2FX_epqJiGFbqFNa/view?usp=drive_link" data-photo-title="Contratação de BM Efetivo">
@@ -2847,6 +2847,10 @@ function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF', fileLabel
     overlay.className = 'fixed inset-0 z-[1000000] grid place-items-center bg-slate-950/80 backdrop-blur-sm p-4';
     const dialog = document.createElement('div');
     dialog.className = 'w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 text-white shadow-2xl';
+    if (pdfUrls.filter(Boolean).length > 2) {
+        dialog.style.maxHeight = 'calc(100dvh - 2rem)';
+        dialog.style.overflowY = 'auto';
+    }
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'pdf-choice-title');
@@ -3033,6 +3037,10 @@ document.addEventListener('click', event => {
     }
     if (t.matches('.ev-foot') && t.dataset.videoSrc) {
         openPdfChoices([t.dataset.pdfSrc || '', t.dataset.videoSrc], 'Campanhas', t, 'PDF', ['PDF - Comunicação', 'Vídeo - Campanhas']);
+        return;
+    }
+    if (t.matches('.ev-foot') && t.dataset.pdfCourseSrc) {
+        openPdfChoices([t.dataset.pdfSrc || '', t.dataset.pdfExtraSrc || '', t.dataset.pdfCourseSrc], t.dataset.pdfTitle, t, 'PDF', ['PDF 1', 'PDF 2', 'Plano de Curso']);
         return;
     }
     if (t.matches('.ev-foot') && t.dataset.pdfExtraSrc) {
