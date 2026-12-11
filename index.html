@@ -891,6 +891,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-publicacoes.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="temporarios-evidence-highlight">
+#evidence-bm-temporarios.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-bm-temporarios.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1005,7 +1015,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
       <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
  
         <!-- Contratação Temporários -->
-        <button class="kpi-card kpi-feature" data-metric="Contratação BM Temporários" data-action="filter-metric"
+        <button type="button" class="kpi-card kpi-feature" data-metric="Contratação BM Temporários" data-action="show-temporarios-evidence" aria-controls="evidence-bm-temporarios" aria-label="Ver comprovações da Contratação BM Temporários"
                 style="background:linear-gradient(145deg,#5f0b17 0%,#96000a 60%,#b7192a 100%);color:#fff;border-color:transparent;">
           <div class="kpi-top">
             <div class="kpi-icon"><i class="fa-solid fa-user-plus"></i></div>
@@ -1347,13 +1357,13 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           
           <!-- Contratação BM Temporários -->
-          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-bm-temporarios" tabindex="-1" role="group" aria-labelledby="evidence-bm-temporarios-title" class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-user-plus"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Contratação BM Temporários</h4>
+                <h4 id="evidence-bm-temporarios-title" class="text-white text-[13px] font-bold leading-snug">Contratação BM Temporários</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
@@ -2553,6 +2563,22 @@ function showPublicacoesEvidence() {
     }, 10000);
 }
 
+let temporariosEvidenceHighlightTimeout;
+function showTemporariosEvidence() {
+    const evidence = document.getElementById('evidence-bm-temporarios');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(temporariosEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    temporariosEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2675,6 +2701,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-publicacoes-evidence') {
         showPublicacoesEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-temporarios-evidence') {
+        showTemporariosEvidence();
         return;
     }
 
