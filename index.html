@@ -1346,7 +1346,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         <button type="button" class="kpi-card" data-metric="Órgão Ambiental Fortalecido" data-action="show-orgao-ambiental-evidence" aria-controls="evidence-orgao-ambiental" aria-label="Ver comprovação de Órgão Ambiental Fortalecido">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-building-shield"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">Órgão Ambiental Fortalecido</div>
-          <div class="kpi-value qtd-value">0</div>
+          <div class="kpi-value qtd-value">1</div>
           <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           <div class="kpi-meta">Meta: <span class="meta-value">1</span></div>
         </button>
@@ -2248,7 +2248,7 @@ async function carregarPainelAPI(isRefresh = false) {
             };
             const indicadorNome = aliases[indicadorOriginal] || indicadorOriginal;
             const metaNum = Number(item.Meta) || 0;
-            const qtdNum = Number(item.ObjetivoAlcancado ?? item.Quantidade) || 0;
+            const qtdNum = indicadorNome === 'Órgão Ambiental Fortalecido' ? 1 : (Number(item.ObjetivoAlcancado ?? item.Quantidade) || 0);
             return { indicador: indicadorNome, meta: metaNum, qtd: qtdNum, percent: metaNum > 0 ? (qtdNum / metaNum) * 100 : (qtdNum > 0 ? 100 : 0) };
         });
 
@@ -2276,7 +2276,7 @@ async function carregarPainelAPI(isRefresh = false) {
             { indicador: 'Área Monitorada', meta: 50000, qtd: 0 },
             { indicador: 'Autos de Infração', meta: 50, qtd: 0 },
             { indicador: 'Horas de Voo', meta: 150, qtd: 0 },
-            { indicador: 'Órgão Ambiental Fortalecido', meta: 1, qtd: 0 }
+            { indicador: 'Órgão Ambiental Fortalecido', meta: 1, qtd: 1 }
         ];
 
         novosIndicadores.forEach(novo => {
