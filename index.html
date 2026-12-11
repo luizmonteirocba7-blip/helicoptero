@@ -981,6 +981,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-missoes-combate.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="combate-parceria-evidence-highlight">
+#evidence-combate-parceria.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-combate-parceria.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1298,7 +1308,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 18. Op de Combate -->
-        <button class="kpi-card" data-metric="Op de Combate" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Op de Combate" data-action="show-combate-parceria-evidence" aria-controls="evidence-combate-parceria" aria-label="Ver comprovações de OP Combate (Parceria)">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-people-carry-box"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">OP Combate (Parceria)</div>
           <div class="kpi-value qtd-value">…</div>
@@ -1811,13 +1821,13 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 17. OP Combate (Parceria) -->
-          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-combate-parceria" tabindex="-1" role="group" aria-labelledby="evidence-combate-parceria-title" class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-people-carry-box"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">OP Combate (Parceria)</h4>
+                <h4 id="evidence-combate-parceria-title" class="text-white text-[13px] font-bold leading-snug">OP Combate (Parceria)</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
@@ -2787,6 +2797,22 @@ function showMissoesCombateEvidence() {
     }, 10000);
 }
 
+let combateParceriaEvidenceHighlightTimeout;
+function showCombateParceriaEvidence() {
+    const evidence = document.getElementById('evidence-combate-parceria');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(combateParceriaEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    combateParceriaEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2954,6 +2980,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-missoes-combate-evidence') {
         showMissoesCombateEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-combate-parceria-evidence') {
+        showCombateParceriaEvidence();
         return;
     }
 
