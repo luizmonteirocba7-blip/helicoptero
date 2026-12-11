@@ -860,6 +860,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-orgaos-federais.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="eventos-integrados-evidence-highlight">
+#evidence-eventos-integrados.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-eventos-integrados.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1186,7 +1196,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 19. Eventos Integrados -->
-        <button class="kpi-card" data-metric="Eventos Integrados" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Eventos Integrados" data-action="show-eventos-integrados-evidence" aria-controls="evidence-eventos-integrados" aria-label="Ver comprovação de Eventos Integrados">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-handshake"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">Eventos Integrados</div>
           <div class="kpi-value qtd-value">…</div>
@@ -1711,18 +1721,18 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 18. Eventos Integrados -->
-          <div class="evidence-card-complete            bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-eventos-integrados" tabindex="-1" role="group" aria-labelledby="evidence-eventos-integrados-title" class="evidence-card-complete            bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-handshake"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Eventos Integrados</h4>
+                <h4 id="evidence-eventos-integrados-title" class="text-white text-[13px] font-bold leading-snug">Eventos Integrados</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1b7WfdcM2jNv6gn8TDMbZzEKRo4h1pXRT/view?usp=drive_link" data-pdf-title="Eventos Integrados">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1Lq9PLWOmWD0P2Wb-W-afPW87yIm_uJs_/view?usp=drive_link" data-pdf-title="Eventos Integrados">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1u8S--WiD1MwYBE7on7_jhDKZrEmW_LpA/view?usp=drive_link" data-drive-link="1">
@@ -2452,6 +2462,22 @@ function showOrgaosFederaisEvidence() {
     }, 10000);
 }
 
+let eventosIntegradosEvidenceHighlightTimeout;
+function showEventosIntegradosEvidence() {
+    const evidence = document.getElementById('evidence-eventos-integrados');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(eventosIntegradosEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    eventosIntegradosEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2559,6 +2585,11 @@ document.addEventListener('click', event => {
     
     if (t.dataset.action === 'show-orgaos-federais-evidence') {
         showOrgaosFederaisEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-eventos-integrados-evidence') {
+        showEventosIntegradosEvidence();
         return;
     }
 
