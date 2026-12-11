@@ -951,6 +951,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-curso-fogo-tecnico.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="campanhas-evidence-highlight">
+#evidence-campanhas.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-campanhas.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1169,7 +1179,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 6. Campanhas -->
-        <button class="kpi-card" data-metric="Campanhas" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Campanhas" data-action="show-campanhas-evidence" aria-controls="evidence-campanhas" aria-label="Ver comprovações de Campanhas">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-bullhorn"></i></div><span class="kpi-pct">—</span></div>
           <div class="kpi-label">Campanhas</div>
           <div class="kpi-value qtd-value">…</div>
@@ -1554,13 +1564,13 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 6. Campanhas -->
-          <div class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-campanhas" tabindex="-1" role="group" aria-labelledby="evidence-campanhas-title" class="evidence-card-complete  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-bullhorn"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Campanhas</h4>
+                <h4 id="evidence-campanhas-title" class="text-white text-[13px] font-bold leading-snug">Campanhas</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
@@ -2709,6 +2719,22 @@ function showCursoFogoTecnicoEvidence() {
     }, 10000);
 }
 
+let campanhasEvidenceHighlightTimeout;
+function showCampanhasEvidence() {
+    const evidence = document.getElementById('evidence-campanhas');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(campanhasEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    campanhasEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2861,6 +2887,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-curso-fogo-tecnico-evidence') {
         showCursoFogoTecnicoEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-campanhas-evidence') {
+        showCampanhasEvidence();
         return;
     }
 
