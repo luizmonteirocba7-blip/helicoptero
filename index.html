@@ -1615,7 +1615,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1caegERjEvIuQqsUtUCMQ_yh2JgX09cEc/view?usp=drive_link">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1xIXP7NMFstV8Lo49FAD2b1nBZsbkn5D9/view?usp=drive_link" data-video-src="https://drive.google.com/file/d/1caegERjEvIuQqsUtUCMQ_yh2JgX09cEc/view?usp=drive_link">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1dL_B7yiSr0AiJ1p5FJ4EdZWkfsYznn_s/view?usp=drive_link" data-drive-link="1">
@@ -2839,7 +2839,7 @@ function showBrigadaMunicipalMistaEvidence() {
     }, 10000);
 }
 
-function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
+function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF', fileLabels = null) {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
     const overlay = document.createElement('div');
@@ -2853,7 +2853,7 @@ function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const heading = document.createElement('h3');
     heading.id = 'pdf-choice-title';
     heading.className = 'mb-1 text-base font-extrabold';
-    heading.textContent = (fileType === 'Foto' ? 'Fotos' : 'PDFs') + ' — ' + cardTitle;
+    heading.textContent = (fileLabels ? 'Comprovações' : (fileType === 'Foto' ? 'Fotos' : 'PDFs')) + ' — ' + cardTitle;
     const description = document.createElement('p');
     description.className = 'mb-4 text-sm text-slate-300';
     description.textContent = 'Escolha um arquivo para visualizar ou baixar.';
@@ -2879,7 +2879,7 @@ function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
         item.className = 'mb-3 rounded-xl border border-slate-700 bg-slate-800/80 p-4';
         const label = document.createElement('h4');
         label.className = 'mb-3 text-sm font-bold text-white';
-        label.textContent = fileType + ' ' + (index + 1);
+        label.textContent = fileLabels ? fileLabels[index] : fileType + ' ' + (index + 1);
         const actions = document.createElement('div');
         actions.className = 'grid grid-cols-2 gap-2';
         const view = document.createElement('a');
@@ -3030,6 +3030,10 @@ document.addEventListener('click', event => {
         } else {
             openModal(src, t.dataset.pdfSrc || '');
         }
+    }
+    if (t.matches('.ev-foot') && t.dataset.videoSrc) {
+        openPdfChoices([t.dataset.pdfSrc || '', t.dataset.videoSrc], 'Campanhas', t, 'PDF', ['PDF - Comunicação', 'Vídeo - Campanhas']);
+        return;
     }
     if (t.matches('.ev-foot') && t.dataset.pdfExtraSrc) {
         openPdfChoices([t.dataset.pdfSrc || '', t.dataset.pdfExtraSrc], t.dataset.pdfTitle || 'OP Órgãos Federais', t);
