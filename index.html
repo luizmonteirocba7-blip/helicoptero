@@ -941,6 +941,16 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
   #evidence-curso-aeronave.is-evidence-highlighted { animation: none; }
 }
 </style>
+<style id="curso-fogo-tecnico-evidence-highlight">
+#evidence-curso-fogo-tecnico.is-evidence-highlighted {
+  outline: 3px solid #fbbf24;
+  outline-offset: 4px;
+  animation: bm-efetivo-evidence-pulse 1.25s ease-in-out 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evidence-curso-fogo-tecnico.is-evidence-highlighted { animation: none; }
+}
+</style>
 </head>
  
 <body class="font-sans">
@@ -1150,9 +1160,9 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
         </button>
 
         <!-- 5. Fogo Técnico -->
-        <button class="kpi-card" data-metric="Fogo Técnico" data-action="filter-metric">
+        <button type="button" class="kpi-card" data-metric="Fogo Técnico" data-action="show-curso-fogo-tecnico-evidence" aria-controls="evidence-curso-fogo-tecnico" aria-label="Ver comprovação do Curso de Fogo Técnico">
           <div class="kpi-top"><div class="kpi-icon"><i class="fa-solid fa-fire-flame-curved"></i></div><span class="kpi-pct">—</span></div>
-          <div class="kpi-label">Fogo Técnico</div>
+          <div class="kpi-label">Curso de Fogo Técnico</div>
           <div class="kpi-value qtd-value">…</div>
           <div class="kpi-bar"><div class="kpi-bar-fill"></div></div>
           <div class="kpi-meta">Meta: <span class="meta-value">20</span></div>
@@ -1523,13 +1533,13 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
           </div>
 
           <!-- 5. Fogo Técnico -->
-          <div class="evidence-card-missing  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
+          <div id="evidence-curso-fogo-tecnico" tabindex="-1" role="group" aria-labelledby="evidence-curso-fogo-tecnico-title" class="evidence-card-missing  bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4 hover:border-brand-500/50 hover:bg-slate-800 transition group">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-700/60 flex items-center justify-center text-brand-400 text-lg">
                 <i class="fa-solid fa-fire-flame-curved"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <h4 class="text-white text-[13px] font-bold leading-snug">Curso de Fogo Técnico</h4>
+                <h4 id="evidence-curso-fogo-tecnico-title" class="text-white text-[13px] font-bold leading-snug">Curso de Fogo Técnico</h4>
                 <p class="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">Pasta de Evidências</p>
               </div>
             </div>
@@ -2683,6 +2693,22 @@ function showCursoAeronaveEvidence() {
     }, 10000);
 }
 
+let cursoFogoTecnicoEvidenceHighlightTimeout;
+function showCursoFogoTecnicoEvidence() {
+    const evidence = document.getElementById('evidence-curso-fogo-tecnico');
+    if (!evidence) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    evidence.focus({ preventScroll: true });
+    evidence.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    clearTimeout(cursoFogoTecnicoEvidenceHighlightTimeout);
+    evidence.classList.remove('is-evidence-highlighted');
+    void evidence.offsetWidth;
+    evidence.classList.add('is-evidence-highlighted');
+    cursoFogoTecnicoEvidenceHighlightTimeout = setTimeout(() => {
+        evidence.classList.remove('is-evidence-highlighted');
+    }, 10000);
+}
+
 function openPdfChoices(pdfUrls, cardTitle, trigger, fileType = 'PDF') {
     const previous = document.getElementById('pdf-choice-overlay');
     if (previous) previous.remove();
@@ -2830,6 +2856,11 @@ document.addEventListener('click', event => {
 
     if (t.dataset.action === 'show-curso-aeronave-evidence') {
         showCursoAeronaveEvidence();
+        return;
+    }
+
+    if (t.dataset.action === 'show-curso-fogo-tecnico-evidence') {
+        showCursoFogoTecnicoEvidence();
         return;
     }
 
