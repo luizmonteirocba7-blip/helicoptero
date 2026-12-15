@@ -1531,7 +1531,7 @@ body.has-expanded-panel::before{ content:''; position:fixed; inset:0; background
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 mt-auto">
-              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1FjDXBWlrDa3TVy7DuCXhwwmYh18tgbti/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1GZ59P_btr-WhQ7TA7BZCUJX_x_IYBXsd/view?usp=drive_link" data-pdf-title="Curso de Perícia de Incêndios Florestais">
+              <button type="button" class="ev-foot !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 transition-colors" data-pdf-src="https://drive.google.com/file/d/1FjDXBWlrDa3TVy7DuCXhwwmYh18tgbti/view?usp=drive_link" data-pdf-extra-src="https://drive.google.com/file/d/1GZ59P_btr-WhQ7TA7BZCUJX_x_IYBXsd/view?usp=drive_link" data-pdf-title="Curso de Perícia de Incêndios Florestais" data-pdf-third-src="https://drive.google.com/file/d/13bw8YKZpXMUO7F5AOsC3jUmMkcs379jo/view?usp=drive_link">
                 <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
               <button type="button" class="ev-thumb !h-auto !overflow-visible !w-full !border-0 !bg-slate-700/60 hover:!bg-brand-500 hover:!text-white !rounded-lg !py-2 !px-1 !text-slate-200 !flex !items-center !justify-center !gap-1.5 !text-[10.5px] !font-extrabold !uppercase tracking-wider transition-colors" data-modal-src="https://drive.google.com/file/d/1-C5Un_uEKGxslKZBR1YTJds0NT8KelSd/view?usp=drive_link" data-drive-link="1">
@@ -3037,6 +3037,10 @@ document.addEventListener('click', event => {
     }
     if (t.matches('.ev-foot') && t.dataset.videoSrc) {
         openPdfChoices([t.dataset.pdfSrc || '', t.dataset.videoSrc], 'Campanhas', t, 'PDF', ['PDF - Comunicação', 'Vídeo - Campanhas']);
+        return;
+    }
+    if (t.matches('.ev-foot') && t.dataset.pdfThirdSrc) {
+        openPdfChoices([t.dataset.pdfSrc || '', t.dataset.pdfExtraSrc || '', t.dataset.pdfThirdSrc], t.dataset.pdfTitle, t);
         return;
     }
     if (t.matches('.ev-foot') && t.dataset.pdfCourseSrc) {
