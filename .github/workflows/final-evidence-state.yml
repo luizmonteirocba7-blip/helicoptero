@@ -39,7 +39,7 @@ jobs:
 
           op_pdf = 'https://drive.google.com/file/d/1dsiaTDikh5zkLoLSl2Ety8V3NHfAoJGP/view?usp=drive_link'
           op_photo = 'https://drive.google.com/file/d/14Yl6WjF5w7QgvBXGLIjnfVB951D71Fwa/view?usp=drive_link'
-          mi_pdf = 'https://drive.google.com/file/d/1Jm7rMRiALdTDgZT4bsw3rXGo6z5hDI4K/view?usp=drive_link'
+          mi_pdf = 'https://drive.google.com/file/d/1HqXAece-ANddlFUV24WjcM_rBspNoxnl/view?usp=drive_link'
           mi_photo = 'https://drive.google.com/file/d/1i5VOf-RKl88KPpeqM9-dGcdkeQAYyqU4/view?usp=drive_link'
 
           # Operações de Fiscalização: completo com os dois links solicitados.
@@ -91,7 +91,7 @@ jobs:
 
           op_pdf = 'https://drive.google.com/file/d/1dsiaTDikh5zkLoLSl2Ety8V3NHfAoJGP/view?usp=drive_link'
           op_photo = 'https://drive.google.com/file/d/14Yl6WjF5w7QgvBXGLIjnfVB951D71Fwa/view?usp=drive_link'
-          mi_pdf = 'https://drive.google.com/file/d/1Jm7rMRiALdTDgZT4bsw3rXGo6z5hDI4K/view?usp=drive_link'
+          mi_pdf = 'https://drive.google.com/file/d/1HqXAece-ANddlFUV24WjcM_rBspNoxnl/view?usp=drive_link'
           mi_photo = 'https://drive.google.com/file/d/1i5VOf-RKl88KPpeqM9-dGcdkeQAYyqU4/view?usp=drive_link'
 
           assert 'evidence-card-complete' in op
